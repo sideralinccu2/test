@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>回饋建議：教學演示優點與精進</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap">
+<style>
+/* Layout: chalkboard band (title + QR) → sticky tabs → 全班摘要 / 各組討論單；photos open in a full-screen viewer */
+:root {
+  --board: #22392f; --board-ink: #eef2ea; --board-dim: #a9bcae;
+  --bg: #f2f4f1; --surface: #ffffff; --fg: #1d2420; --muted: #5d6a62; --line: #d9dfda; --chip: #e8ece8;
+  --q0: #b7791f; --q0-soft: #f7ecd6; --q0-board: #e0a94a;
+  --q1: #2d6f8e; --q1-soft: #dcebf2; --q1-board: #8cc3dc;
+  --q2: #a3434f; --q2-soft: #f6dfe1; --q2-board: #eb9aa3;
+  --q3: #5f53a8; --q3-soft: #e5e2f5; --q3-board: #b5abeb;
+  --overlay: rgba(12, 18, 15, .94);
+  --f-display: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --f-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --board: #1a2b23; --board-ink: #eef2ea; --board-dim: #9fb3a5;
+    --bg: #121714; --surface: #1b221e; --fg: #e6ebe7; --muted: #9aa69f; --line: #2e3833; --chip: #26302b;
+    --q0: #e0a94a; --q0-soft: #3a2f1b; --q1: #6fb3d2; --q1-soft: #1c3240;
+    --q2: #e48690; --q2-soft: #3d2226; --q3: #a99de6; --q3-soft: #29253f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --board: #1a2b23; --board-ink: #eef2ea; --board-dim: #9fb3a5;
+  --bg: #121714; --surface: #1b221e; --fg: #e6ebe7; --muted: #9aa69f; --line: #2e3833; --chip: #26302b;
+  --q0: #e0a94a; --q0-soft: #3a2f1b; --q1: #6fb3d2; --q1-soft: #1c3240;
+  --q2: #e48690; --q2-soft: #3d2226; --q3: #a99de6; --q3-soft: #29253f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 16px; line-height: 1.7; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; }
+.c0 { --c: var(--q0); --cs: var(--q0-soft); --cb: var(--q0-board); }
+.c1 { --c: var(--q1); --cs: var(--q1-soft); --cb: var(--q1-board); }
+.c2 { --c: var(--q2); --cs: var(--q2-soft); --cb: var(--q2-board); }
+.c3 { --c: var(--q3); --cs: var(--q3-soft); --cb: var(--q3-board); }
+
+.hero { background: var(--board); color: var(--board-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 2rem); padding-bottom: 2rem; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; }
+.eyebrow { font-size: .85rem; letter-spacing: .12em; color: var(--board-dim); }
+.hero h1 { font-size: clamp(2rem, 6vw, 3.6rem); font-weight: 900; line-height: 1.2; margin-block: .3rem .6rem; }
+.hero h1 .hl { color: var(--cb); }
+.hero p { margin: 0; color: var(--board-dim); max-width: 40em; }
+.qr-card { background: #fff; color: #1d2420; border-radius: 10px; padding: 12px 12px 8px; text-align: center; width: 190px; cursor: zoom-in; border: 0; font: inherit; }
+.qr-card svg { display: block; width: 166px; height: 166px; }
+.qr-card span { font-size: .8rem; display: block; margin-top: 4px; }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.tabs .wrap { display: flex; gap: .25rem; align-items: center; overflow-x: auto; }
+.tab { appearance: none; border: 0; background: none; color: var(--muted); font: inherit; font-weight: 500; padding: .85rem .9rem; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; }
+.tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--fg); }
+button:focus-visible { outline: 3px solid var(--q1); outline-offset: 2px; }
+.tabs .spacer { flex: 1; }
+.big-toggle { font-size: .85rem; }
+
+main { padding-block: 2rem 4rem; }
+.sec-head { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline; justify-content: space-between; margin-bottom: 1.25rem; }
+.sec-head h2 { font-size: 1.6rem; }
+.note { color: var(--muted); font-size: .9rem; margin: 0; }
+
+.sum-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.5rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem 1.25rem 1rem; min-width: 0; }
+.panel h3 { font-size: 1.25rem; display: flex; align-items: baseline; gap: .6rem; margin-bottom: .2rem; }
+.panel .qtext { color: var(--muted); font-size: .88rem; margin: 0 0 .4rem; }
+.tag { font-family: var(--f-body); font-size: .75rem; font-weight: 700; padding: .1rem .55rem; border-radius: 999px; letter-spacing: .05em; background: var(--cs); color: var(--c); }
+.theme { padding-block: .85rem; border-top: 1px solid var(--line); display: grid; gap: .35rem; }
+.theme-top { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.theme-top b { font-size: 1.05rem; }
+.count { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.dots { display: flex; gap: 4px; flex-wrap: wrap; }
+.dots i { width: 22px; height: 8px; border-radius: 2px; background: var(--chip); }
+.dots i.on { background: var(--c); }
+.theme p { margin: 0; color: var(--muted); font-size: .92rem; }
+.theme p q { color: var(--fg); quotes: "「" "」"; }
+.gl { font-weight: 700; color: var(--fg); cursor: pointer; text-decoration: underline dotted; background: none; border: 0; padding: 0; font: inherit; }
+.discuss { margin-top: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; }
+.discuss h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+.discuss ol { margin: 0; padding-left: 1.4em; display: grid; gap: .5rem; }
+.discuss li::marker { color: var(--q0); font-weight: 700; }
+
+.filter { display: flex; gap: .4rem; flex-wrap: wrap; }
+.filter button { font: inherit; font-size: .85rem; border: 1px solid var(--line); background: var(--surface); color: var(--fg); padding: .3rem .8rem; border-radius: 999px; cursor: pointer; }
+.filter button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1.25rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.thumb { appearance: none; border: 0; padding: 0; display: block; width: 100%; aspect-ratio: 4 / 3; max-width: 100%; background: var(--chip); cursor: zoom-in; position: relative; overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.thumb .zoom { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.6); color: #fff; font-size: .75rem; padding: .15rem .5rem; border-radius: 4px; }
+.card-body { padding: 1rem 1.1rem 1.2rem; display: grid; gap: .8rem; }
+.card h3 { font-size: 1.3rem; display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+.card h3 small { font-family: var(--f-body); font-size: .8rem; color: var(--muted); font-weight: 400; }
+.q { display: grid; gap: .25rem; }
+.q-label { font-size: .78rem; font-weight: 700; letter-spacing: .08em; color: var(--c); }
+.q ul { margin: 0 0 0 -.2em; border-left: 3px solid var(--c); padding-left: 1.4em; list-style: "・"; }
+.q li { margin-block: .1rem; }
+.q li .orig { display: block; color: var(--muted); font-size: .85rem; }
+.q li .by { display: inline-block; font-size: .72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 .45rem; margin-right: .35rem; vertical-align: .1em; white-space: nowrap; }
+.thumb .count { position: absolute; left: 8px; bottom: 8px; background: rgba(0,0,0,.6); color: #fff; font-size: .75rem; padding: .15rem .5rem; border-radius: 4px; }
+.q .empty { color: var(--muted); font-size: .9rem; }
+.remark { font-size: .82rem; color: var(--muted); background: var(--chip); padding: .4rem .6rem; border-radius: 6px; }
+
+body.big { font-size: 20px; }
+body.big .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+
+.viewer { position: fixed; inset: 0; z-index: 50; background: var(--overlay); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; color: #fff; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.v-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem max(16px, env(safe-area-inset-right, 0px)) .6rem max(16px, env(safe-area-inset-left, 0px)); }
+.v-bar b { font-family: var(--f-display); font-size: 1.2rem; }
+.v-btn { font: inherit; background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.25); border-radius: 6px; padding: .35rem .8rem; cursor: pointer; }
+.v-stage { overflow: auto; display: grid; place-items: center; min-height: 0; }
+.v-stage img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; }
+.v-stage.zoomed { place-items: start; }
+.v-stage.zoomed img { max-width: none; max-height: none; width: 200%; cursor: zoom-out; }
+.v-nav { display: flex; justify-content: center; gap: .75rem; padding: .6rem 16px; }
+.qr-big { display: grid; place-items: center; gap: 1rem; text-align: center; padding: 1rem; }
+.qr-big .qr-box { background: #fff; padding: 18px; border-radius: 12px; }
+.qr-big svg { width: min(70vmin, 520px); height: min(70vmin, 520px); display: block; }
+.qr-big p { margin: 0; font-size: 1.2rem; overflow-wrap: anywhere; }
+
+footer { color: var(--muted); font-size: .85rem; padding-block: 0 3rem; }
+
+@media (max-width: 720px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .qr-card { display: none; }
+  .big-toggle { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .thumb img { transition: transform .3s; }
+  .thumb:hover img { transform: scale(1.03); }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" id="eyebrow"></div>
+      <h1 id="title"></h1>
+      <p id="intro"></p>
+    </div>
+    <button class="qr-card" id="qrSmall" type="button" aria-label="放大 QR Code"><span id="qrSmallSvg"></span><span>手機掃描開啟</span></button>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="頁面區塊">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" id="tab-summary" aria-selected="true" data-sec="summary">全班摘要</button>
+    <button class="tab" role="tab" id="tab-groups" aria-selected="false" data-sec="groups">各組討論單</button>
+    <span class="spacer"></span>
+    <button class="tab big-toggle" id="bigToggle" type="button" aria-pressed="false">投影大字</button>
+    <button class="tab" id="qrOpen" type="button">QR Code</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="summary" aria-labelledby="tab-summary">
+    <div class="sec-head">
+      <h2>全班摘要</h2>
+      <p class="note" id="sumNote"></p>
+    </div>
+    <div class="sum-grid" id="sumGrid"></div>
+    <div class="discuss" id="discuss"><h3>可以接著討論</h3><ol id="discussList"></ol></div>
+  </section>
+
+  <section id="groups" aria-labelledby="tab-groups" hidden>
+    <div class="sec-head">
+      <h2>各組討論單</h2>
+      <div class="filter" id="filter" role="group" aria-label="顯示題目"></div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+</main>
+
+<footer class="wrap">文字為手寫辨識結果，個別字詞可能有誤，以原始照片為準。點照片可放大，左右鍵或按鈕切換組別。</footer>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="討論單照片">
+  <div class="v-bar"><b id="vTitle"></b><span><button class="v-btn" id="vZoom" type="button">放大</button> <button class="v-btn" id="vClose" type="button">關閉 ✕</button></span></div>
+  <div class="v-stage" id="vStage"><img id="vImg" alt=""></div>
+  <div class="v-nav"><button class="v-btn" id="vPrev" type="button">← 上一張</button><button class="v-btn" id="vNext" type="button">下一張 →</button></div>
+</div>
+
+<div class="viewer" id="qrView" hidden role="dialog" aria-modal="true" aria-label="QR Code">
+  <div class="v-bar"><b>掃描開啟本頁</b><button class="v-btn" id="qrClose" type="button">關閉 ✕</button></div>
+  <div class="qr-big"><div class="qr-box" id="qrBigSvg"></div><p>用手機相機掃描，即可查看各組討論單<br><small id="qrUrl"></small></p></div>
+</div>
+
+<script>
+const DATA = {"peer":true,"sheets":15,"course":"教學媒體與運用","dateLabel":"2026 / 12 / 11","title":"回饋建議：教學演示優點與精進","intro":"本題請各組依規準，從學習內容、AI科技應用、教學帶領三個面向，寫下可效仿的優點與可精進的建議。共整理 15 組討論單，其中部分為回饋他組的單子，組別標示可能與實際不符。","url":"https://sideralinccu2.github.io/test/261211/","questions":[{"label":"回饋建議","text":"請參考以上規準，從小組教學演示的學習內容、(AI)科技應用、教學帶領等面項，寫下你覺得可以效仿的優點，以及可精進的建議："}],"groups":[{"n":1,"img":"img/g1-1.jpg","imgs":["img/g1-1.jpg","img/g1-2.jpg","img/g1-3.jpg","img/g1-4.jpg","img/g1-5.jpg"],"caps":["第2組回饋","第2組回饋","第3組回饋","第4組回饋","第5組回饋"],"sub":"","remark":"第3組回饋：學生未分開寫優點與建議，依句意分類；答案依規準的三個面向（Media & Materials、AI Integration、Trial learning）書寫。","answers":[[{"zh":"連結生活情境超級讚，能夠讓學生很快速掌握課文的重要概念！","orig":"","by":"第2組回饋"},{"zh":"課文講解很清楚用心，可以很快知道課文的內容，也能馬上引導至教學重點","orig":"","by":"第2組回饋"},{"zh":"闖關遊戲很有趣，還可以解鎖結局","orig":"","by":"第2組回饋"},{"zh":"能讓學生對課文的內容更加熟悉，增加學習動力","orig":"","by":"第2組回饋"},{"zh":"控時很棒！","orig":"","by":"第2組回饋"},{"zh":"但課文那裡講解可以再更精簡一些","orig":"","by":"第2組回饋"},{"zh":"ASSURE分析從認知、技能、實作及情意各方面切入，較詳細。","orig":"","by":"第2組回饋"},{"zh":"運用現今當下流行AI圖代入課程內容，引人更能設身處地反思。","orig":"","by":"第2組回饋"},{"zh":"附上詠文很有上詠的感覺，且會和台下互動","orig":"","by":"第2組回饋"},{"zh":"遊戲中勞山山神判詞設計很有趣，且可以記錄解□解結果","orig":"","by":"第2組回饋"},{"zh":"互動環節的遊戲很有趣！","orig":"","by":"第2組回饋"},{"zh":"遊戲簡單，且網站易懂，且經局多。","orig":"","by":"第2組回饋"},{"zh":"一直沒有說這次報告的安排為組內報告順序的內容，是有點好笑，但我覺得也是非常□□。","orig":"","by":"第2組回饋"},{"zh":"簡報文本未放上翻譯解釋，僅口頭講解，學生較難理解。","orig":"","by":"第3組回饋"},{"zh":"故事講得很有趣","orig":"","by":"第3組回饋"},{"zh":"互動遊戲的頁面很清楚，高中生容易理解","orig":"","by":"第3組回饋"},{"zh":"結構設計□□很用心","orig":"","by":"第3組回饋"},{"zh":"講解文本很詳細，但沒把台下同學當學生教學。","orig":"","by":"第3組回饋"},{"zh":"互動活動很豐富，vibe coding與Padlet結合","orig":"","by":"第3組回饋"},{"zh":"從國文課文出發，連結到心理學與生活反思，很適合高一生學習教材。","orig":"","by":"第4組回饋"},{"zh":"運用Gemini Canvas做了互動式遊戲，挺有趣的，有以數值判定不同結局，也有點像將使用者分為n種人的心理測驗。","orig":"","by":"第4組回饋"},{"zh":"課文賞析很仔細","orig":"","by":"第4組回饋"},{"zh":"但遊戲可以有更多幫助學習或理解文章內容的成分。","orig":"","by":"第4組回饋"},{"zh":"在遊戲後可以有更多和日常生活連結的功能，或包裝成探索旅程。（遊戲本身，而不只有Padlet互動問題。）","orig":"","by":"第4組回饋"},{"zh":"有學習內容，若能一同說明如何執行教學，會更易於想像","orig":"","by":"第5組回饋"},{"zh":"試教課文認真","orig":"","by":"第5組回饋"},{"zh":"如何檢測學生是否能辨別虛假信息？","orig":"","by":"第5組回饋"},{"zh":"AI製作的網站中的故事與互動有趣","orig":"","by":"第5組回饋"}]],"count":5},{"n":2,"img":"img/g2-1.jpg","imgs":["img/g2-1.jpg","img/g2-2.jpg","img/g2-3.jpg","img/g2-4.jpg","img/g2-5.jpg"],"caps":["第1組回饋","第3組回饋","第4組回饋","第5組回饋","第6組回饋"],"sub":"從樹猶如此出發看臨終照護與醫療選擇","remark":"第1組回饋：優點與建議混寫，已逐句拆分；因版面設計，分類僅依語意判斷，部分字跡潦草處可能有誤。；第3組回饋：回饋單內容多為筆記與重點整理，優點與建議未明確分開；右側 ASSURE 模式筆記與左側課程設計筆記一併列入，部分字跡不清。；第5組回饋：回饋單只寫了優點，沒有提出可精進的建議，因此全部歸在優點。","answers":[[{"zh":"由文學雙文本跨域到公民醫療決策議題的選材極具創新性","orig":"","by":"第1組回饋"},{"zh":"ASSURE的設計與說明完整清晰","orig":"","by":"第1組回饋"},{"zh":"拆解文本的解析很清楚且情景文獻的分析也很精采","orig":"","by":"第1組回饋"},{"zh":"遊戲中有兩種視角可以選擇，且有不同事件占作為更多考量的設計，可讓人練習如何決定","orig":"","by":"第1組回饋"},{"zh":"DNR、ACP皆呈現實例說明，非常清楚","orig":"","by":"第1組回饋"},{"zh":"報告僅三十分鐘，或許說明時可再濃縮","orig":"","by":"第1組回饋"},{"zh":"或許可以把文本丟給AI生成動畫，呈現畫面可能更貼近科技融入精神","orig":"","by":"第1組回饋"},{"zh":"若要從遊戲中挑骨頭，病患的名字似乎指涉特定性別，或許可以有個中性一些的名字，否則可能會有潛在的性別刻板印象或偏見，需多加留心","orig":"","by":"第1組回饋"},{"zh":"預背郵志（□）","orig":"","by":"第3組回饋"},{"zh":"文本閱讀","orig":"","by":"第3組回饋"},{"zh":"情境體驗：「病自會議」病人困境","orig":"","by":"第3組回饋"},{"zh":"反思討論","orig":"","by":"第3組回饋"},{"zh":"概念延伸：DNR、ACP 病人自主權","orig":"","by":"第3組回饋"},{"zh":"學習成效檢測","orig":"","by":"第3組回饋"},{"zh":"A1. 身心靈自我精進","orig":"","by":"第3組回饋"},{"zh":"A2. 系統思考解決問題","orig":"","by":"第3組回饋"},{"zh":"B1. 符號運用溝通表達","orig":"","by":"第3組回饋"},{"zh":"C1. 道德實踐 人文素養","orig":"","by":"第3組回饋"},{"zh":"A = Analyze","orig":"A = Analyze","by":"第3組回饋"},{"zh":"S = State","orig":"S = State","by":"第3組回饋"},{"zh":"S = Select","orig":"S = Select","by":"第3組回饋"},{"zh":"U = Utility","orig":"U = Utility","by":"第3組回饋"},{"zh":"R = Require","orig":"R = Require","by":"第3組回饋"},{"zh":"E = Evaluate","orig":"E = Evaluate","by":"第3組回饋"},{"zh":"優點：1. 口頭解說（拍片）樹的含意、人的命運，很清楚，比喻恰到好處。","orig":"","by":"第3組回饋"},{"zh":"2. 運用對比，把樹、相樹缺口","orig":"","by":"第3組回饋"},{"zh":"3. 延伸至病人議題，帶入醫療困境的問題討論","orig":"","by":"第3組回饋"},{"zh":"4. 設計遊戲，仿造真實醫院的情境。","orig":"","by":"第3組回饋"},{"zh":"互動遊戲（病房會議）有角色扮演的選項，可以使學生站在不同角度思考病人自主權問題。","orig":"","by":"第4組回饋"},{"zh":"由國文結合公民與健康的跨域活動設計的很好。","orig":"","by":"第4組回饋"},{"zh":"課文測驗應該要移到課文講解完後，比較好增強學生對課文的印象。","orig":"","by":"第4組回饋"},{"zh":"以國文結合公民的方式符合108課綱跨領域及核心素養","orig":"","by":"第5組回饋"},{"zh":"簡報詳細清楚","orig":"","by":"第5組回饋"},{"zh":"取材是大家也許日後都會遇到的議題，很實際，值得引起學生思考","orig":"","by":"第5組回饋"},{"zh":"跨領域：國文+公民+觀念延伸（DNR、ACP、病人自主權）新穎！","orig":"","by":"第6組回饋"},{"zh":"歸有光枇杷樹和白先勇柏樹連結→課外延伸，試教同學的敘事語氣十分生動、溫柔，將學生代入情境中。","orig":"","by":"第6組回饋"},{"zh":"急救手段的介紹淺顯易懂。","orig":"","by":"第6組回饋"},{"zh":"互動關卡很真實，讓我感到雞皮疙瘩。","orig":"","by":"第6組回饋"},{"zh":"運用vibe coding、ChatGPT設計互動關卡。","orig":"","by":"第6組回饋"},{"zh":"該議題對於高中生可能過於沉重（比較適合大學生）→可以進行簡化","orig":"","by":"第6組回饋"}]],"count":5},{"n":3,"img":"img/g3-1.jpg","imgs":["img/g3-1.jpg","img/g3-2.jpg","img/g3-3.jpg","img/g3-4.jpg","img/g3-5.jpg"],"caps":["第1組回饋","第2組回饋","第4組回饋","第5組回饋","第6組回饋"],"sub":"超商陳列心理學：異國聖誕限定","remark":"第5組回饋：第④點「和教材配合良好」被劃掉，未收錄。","answers":[[{"zh":"整體教學活動結合課本內容很新穎。","orig":"","by":"第1組回饋"},{"zh":"第2個活動網頁中的內容對部分學生來說可能太難。","orig":"","by":"第1組回饋"},{"zh":"課程最後可以加上總結。","orig":"","by":"第1組回饋"},{"zh":"設計的內容很有趣且創新。","orig":"","by":"第1組回饋"},{"zh":"但第一個活動，頁面若沒跟上指引會不太清楚該怎麼進行。","orig":"","by":"第1組回饋"},{"zh":"2個活動皆設計得很精緻，很用心。","orig":"","by":"第1組回饋"},{"zh":"報告整體較像在介紹課程，不太像在教學。","orig":"","by":"第1組回饋"},{"zh":"講解教學內容的時候如果可以多一點互動吸引學生注意，課程會更活潑。","orig":"","by":"第1組回饋"},{"zh":"簡報設計精美、選題結合日常、架構平穩","orig":"","by":"第2組回饋"},{"zh":"開頭可對整體教案再多介紹（如：學生年級、結合的領域）","orig":"","by":"第2組回饋"},{"zh":"不確定是公民的經濟課還是英文課，兩者結合很棒，但可能要留意學生程度，以及確保大量英文的輸出學生能否跟上","orig":"","by":"第2組回饋"},{"zh":"承上，講述過程（前段教學）可以跟學生有些互動，來確保學生的注意力維持，以及了解學生吸收狀況","orig":"","by":"第2組回饋"},{"zh":"教案結合英文和公民的消費動機，跨領域教學值得參考","orig":"","by":"第2組回饋"},{"zh":"聽起來花了比較多時間在介紹，建議花更多時間在實際上課，多跟學生互動，目持連結更好","orig":"","by":"第2組回饋"},{"zh":"前面課文解釋的很仔細","orig":"","by":"第4組回饋"},{"zh":"互動遊戲做得很有季節氣氛","orig":"","by":"第4組回饋"},{"zh":"也有運用AI繪圖工具讓學生可以發揮創意，設計自己的產品","orig":"","by":"第4組回饋"},{"zh":"即使這對課文最後要消費者注意Selling Strategy的建議有點相斥，但這也是好玩的地方","orig":"","by":"第4組回饋"},{"zh":"架構完整","orig":"","by":"第5組回饋"},{"zh":"UI界面設計完整（還特別for手機）","orig":"","by":"第5組回饋"},{"zh":"同學很努力用英文報告，聽得出來不太容易","orig":"","by":"第5組回饋"},{"zh":"但APP使用可能需老師在一旁引導","orig":"","by":"第5組回饋"},{"zh":"活動互動性高，老師引導認真","orig":"","by":"第5組回饋"},{"zh":"運用UDL概念設計互動介面。","orig":"","by":"第6組回饋"},{"zh":"互動遊戲的功能完整，易於操作。","orig":"","by":"第6組回饋"},{"zh":"英文試教使用全英文，對部分學生可能負荷較大、無法完全吸收。（語速有點快）","orig":"","by":"第6組回饋"},{"zh":"互動遊戲 Convenience Stores: Where Our Wallets Are Always Open 的手機版不易操作；介面上的文字稍多，可能降低學生學習動機。","orig":"","by":"第6組回饋"}]],"count":5}],"themes":[[{"t":"互動遊戲設計有趣精緻","g":[1,2,3],"ex":[[1,"闖關遊戲很有趣，還可以解鎖結局"],[2,"兩種視角可選，練習如何決定"],[3,"互動遊戲做得很有季節氣氛"],[3,"兩個活動皆設計得很精緻"]]},{"t":"AI與科技融入教學","g":[1,2,3],"ex":[[1,"運用流行AI圖代入課程內容"],[2,"運用vibe coding、ChatGPT設計關卡"],[3,"運用AI繪圖工具讓學生發揮創意"],[2,"可把文本丟給AI生成動畫"]]},{"t":"教學互動與帶領方式","g":[1,3],"ex":[[1,"詠文很有感覺，且會和台下互動"],[1,"講解文本很詳細，但沒把台下當學生"],[3,"報告整體較像在介紹課程"],[3,"講解時多一點互動，課程更活潑"]]},{"t":"跨領域選材與課程連結","g":[1,2,3],"ex":[[1,"連結生活情境超級讚"],[2,"國文結合公民與健康的跨域設計"],[3,"結合英文和公民的消費動機"]]},{"t":"講解內容與時間掌控","g":[1,2,3],"ex":[[1,"控時很棒"],[1,"課文那裡講解可以再更精簡"],[2,"報告僅三十分鐘，說明可再濃縮"],[3,"花更多時間在實際上課"]]},{"t":"學生程度與使用門檻","g":[2,3],"ex":[[2,"議題對高中生可能過於沉重"],[3,"全英文試教對部分學生負荷較大"],[3,"手機版不易操作，文字稍多"],[3,"APP使用可能需老師引導"]]}]],"discuss":["第 1 組與第 2 組都用互動遊戲連結課文，第 2 組的兩種視角與第 1 組的闖關結局各有什麼學習效果？哪一種更能檢測學生是否理解課文？","第 2 組的議題被評為創新但可能對高中生過於沉重，第 3 組則被提醒英文量與介面難度，兩組該如何依學生程度調整內容？","第 3 組被指出較像介紹課程、第 1 組被指出沒把台下當學生，試教時如何兼顧說明教案與真實帶領學生？","三組都運用 AI 或 vibe coding 製作遊戲，如何讓科技不只是有趣，而能真正幫助學習與檢測成效，例如第 1 組被問到的辨別虛假信息？"],"qr":{"size":35,"path":"M1 1h7v1h-7zM9 1h3v1h-3zM15 1h5v1h-5zM21 1h2v1h-2zM24 1h1v1h-1zM27 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM18 2h1v1h-1zM20 2h4v1h-4zM25 2h1v1h-1zM27 2h1v1h-1zM33 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM10 3h3v1h-3zM14 3h1v1h-1zM20 3h1v1h-1zM23 3h1v1h-1zM27 3h1v1h-1zM29 3h3v1h-3zM33 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h1v1h-1zM15 4h1v1h-1zM18 4h2v1h-2zM21 4h2v1h-2zM24 4h1v1h-1zM27 4h1v1h-1zM29 4h3v1h-3zM33 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h2v1h-2zM12 5h1v1h-1zM15 5h1v1h-1zM18 5h4v1h-4zM25 5h1v1h-1zM27 5h1v1h-1zM29 5h3v1h-3zM33 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM11 6h2v1h-2zM14 6h2v1h-2zM17 6h2v1h-2zM20 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h7v1h-7zM9 8h2v1h-2zM12 8h1v1h-1zM15 8h4v1h-4zM22 8h1v1h-1zM25 8h1v1h-1zM1 9h1v1h-1zM5 9h1v1h-1zM7 9h4v1h-4zM13 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM22 9h3v1h-3zM26 9h5v1h-5zM33 9h1v1h-1zM3 10h4v1h-4zM8 10h1v1h-1zM12 10h1v1h-1zM14 10h3v1h-3zM19 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM30 10h3v1h-3zM3 11h1v1h-1zM6 11h2v1h-2zM9 11h1v1h-1zM12 11h1v1h-1zM16 11h3v1h-3zM21 11h6v1h-6zM30 11h1v1h-1zM32 11h1v1h-1zM2 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h2v1h-2zM15 12h1v1h-1zM17 12h3v1h-3zM21 12h2v1h-2zM24 12h2v1h-2zM27 12h1v1h-1zM1 13h3v1h-3zM7 13h3v1h-3zM14 13h2v1h-2zM19 13h3v1h-3zM25 13h6v1h-6zM33 13h1v1h-1zM6 14h1v1h-1zM10 14h4v1h-4zM17 14h1v1h-1zM20 14h1v1h-1zM22 14h4v1h-4zM30 14h2v1h-2zM2 15h1v1h-1zM4 15h4v1h-4zM9 15h2v1h-2zM12 15h1v1h-1zM14 15h2v1h-2zM17 15h1v1h-1zM19 15h2v1h-2zM22 15h1v1h-1zM24 15h5v1h-5zM32 15h1v1h-1zM2 16h2v1h-2zM8 16h2v1h-2zM12 16h2v1h-2zM15 16h1v1h-1zM18 16h7v1h-7zM26 16h4v1h-4zM4 17h1v1h-1zM6 17h6v1h-6zM13 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM22 17h2v1h-2zM25 17h1v1h-1zM27 17h1v1h-1zM29 17h2v1h-2zM32 17h1v1h-1zM1 18h2v1h-2zM6 18h1v1h-1zM10 18h10v1h-10zM22 18h1v1h-1zM24 18h1v1h-1zM30 18h2v1h-2zM2 19h2v1h-2zM7 19h2v1h-2zM11 19h1v1h-1zM14 19h3v1h-3zM19 19h1v1h-1zM21 19h1v1h-1zM24 19h1v1h-1zM28 19h1v1h-1zM30 19h1v1h-1zM32 19h1v1h-1zM2 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM13 20h2v1h-2zM16 20h1v1h-1zM20 20h1v1h-1zM23 20h4v1h-4zM28 20h1v1h-1zM32 20h2v1h-2zM2 21h1v1h-1zM7 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM17 21h1v1h-1zM20 21h1v1h-1zM23 21h1v1h-1zM26 21h5v1h-5zM1 22h1v1h-1zM5 22h2v1h-2zM8 22h2v1h-2zM11 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM18 22h5v1h-5zM24 22h2v1h-2zM31 22h2v1h-2zM4 23h2v1h-2zM7 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h2v1h-2zM18 23h1v1h-1zM21 23h5v1h-5zM31 23h2v1h-2zM3 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h2v1h-2zM13 24h1v1h-1zM16 24h4v1h-4zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h2v1h-2zM1 25h3v1h-3zM5 25h5v1h-5zM12 25h2v1h-2zM15 25h1v1h-1zM17 25h2v1h-2zM20 25h4v1h-4zM25 25h6v1h-6zM9 26h2v1h-2zM12 26h2v1h-2zM15 26h3v1h-3zM25 26h1v1h-1zM29 26h1v1h-1zM31 26h2v1h-2zM1 27h7v1h-7zM9 27h2v1h-2zM15 27h4v1h-4zM21 27h3v1h-3zM25 27h1v1h-1zM27 27h1v1h-1zM29 27h2v1h-2zM1 28h1v1h-1zM7 28h1v1h-1zM10 28h2v1h-2zM15 28h6v1h-6zM22 28h1v1h-1zM25 28h1v1h-1zM29 28h1v1h-1zM32 28h2v1h-2zM1 29h1v1h-1zM3 29h3v1h-3zM7 29h1v1h-1zM9 29h8v1h-8zM19 29h3v1h-3zM25 29h6v1h-6zM1 30h1v1h-1zM3 30h3v1h-3zM7 30h1v1h-1zM12 30h2v1h-2zM17 30h1v1h-1zM20 30h1v1h-1zM22 30h4v1h-4zM27 30h6v1h-6zM1 31h1v1h-1zM3 31h3v1h-3zM7 31h1v1h-1zM13 31h1v1h-1zM17 31h4v1h-4zM24 31h2v1h-2zM27 31h4v1h-4zM1 32h1v1h-1zM7 32h1v1h-1zM14 32h2v1h-2zM18 32h1v1h-1zM20 32h4v1h-4zM25 32h1v1h-1zM30 32h1v1h-1zM1 33h7v1h-7zM9 33h1v1h-1zM12 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM21 33h3v1h-3zM25 33h2v1h-2zM33 33h1v1h-1z"}};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CN = "零一二三四五六七八九";
+function cn(n) {
+  if (n < 10) return CN[n];
+  if (n < 20) return "十" + (n % 10 ? CN[n % 10] : "");
+  return CN[Math.floor(n / 10)] + "十" + (n % 10 ? CN[n % 10] : "");
+}
+const gname = n => `第${cn(n)}組`;
+const Q = DATA.questions;
+const G = DATA.groups;
+const NG = G.length;
+const QN = ["一", "二", "三", "四"];
+
+/* hero */
+$("eyebrow").textContent = [DATA.course, DATA.dateLabel ? DATA.dateLabel + " 課堂小組討論" : "課堂小組討論"].filter(Boolean).join("・");
+(function () {
+  let html = esc(DATA.title || "課堂小組討論");
+  Q.forEach((q, i) => {
+    const lab = esc(q.label || "");
+    if (lab && html.includes(lab)) html = html.split(lab).join(`<span class="hl c${i % 4}">${lab}</span>`);
+  });
+  $("title").innerHTML = html;
+})();
+$("intro").textContent = DATA.intro || (DATA.peer ? `共 ${NG} 組上台報告，收到 ${DATA.sheets} 張同儕回饋單，依受評組別整理。` : Q.map((q, i) => `題${QN[i]}：${q.text || q.label}`).join(" ") + ` 共 ${NG} 組討論單，照片已轉正、裁切，並附文字辨識結果。`);
+
+/* QR */
+function qrSvg() {
+  if (!DATA.qr) return "";
+  const s = DATA.qr.size;
+  return `<svg viewBox="0 0 ${s} ${s}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="本頁 QR Code"><rect width="${s}" height="${s}" fill="#ffffff"/><path d="${DATA.qr.path}" fill="#000000"/></svg>`;
+}
+$("qrSmallSvg").innerHTML = qrSvg();
+$("qrBigSvg").innerHTML = qrSvg();
+$("qrUrl").textContent = DATA.url || "";
+if (!DATA.qr) { $("qrSmall").hidden = true; $("qrOpen").hidden = true; }
+
+/* summary */
+$("sumNote").textContent = DATA.peer ? `長條表示 ${NG} 組報告中，有幾組收到的回饋提到這個面向；點組別可看該組收到的回饋單。` : `長條表示 ${NG} 組中有幾組提到這個面向；點組別可看原始討論單。`;
+$("sumGrid").innerHTML = Q.map((q, qi) => {
+  const themes = (DATA.themes && DATA.themes[qi]) || [];
+  return `<div class="panel c${qi % 4}">
+    <h3>題${QN[qi]} <span class="tag">${esc(q.label)}</span></h3>
+    ${q.text ? `<p class="qtext">${esc(q.text)}</p>` : ""}
+    ${themes.map(th => {
+      const gs = (th.g || []).filter(n => G.some(g => g.n === n));
+      return `<div class="theme">
+        <div class="theme-top"><b>${esc(th.t)}</b><span class="count">${gs.length} / ${NG} 組</span></div>
+        <div class="dots" aria-hidden="true">${G.map(g => `<i class="${gs.includes(g.n) ? "on" : ""}"></i>`).join("")}</div>
+        <p>${(th.ex || []).map(([n, s]) => `<button type="button" class="gl" data-n="${+n}">${gname(+n)}</button> <q>${esc(s)}</q>`).join("　")}</p>
+      </div>`;
+    }).join("")}
+  </div>`;
+}).join("");
+if (DATA.discuss && DATA.discuss.length) $("discussList").innerHTML = DATA.discuss.map(d => `<li>${esc(d)}</li>`).join("");
+else $("discuss").hidden = true;
+
+/* group cards */
+const item = x => (x && typeof x === "object") ? `<li>${x.by ? `<span class="by">${esc(x.by)}</span>` : ""}${esc(x.zh)}${x.orig ? `<span class="orig">${esc(x.orig)}</span>` : ""}</li>` : `<li>${esc(x)}</li>`;
+const imgsOf = g => (g.imgs && g.imgs.length) ? g.imgs : [g.img];
+const V = G.flatMap((g, gi) => imgsOf(g).map((src, k, a) => ({ src, n: g.n, k, total: a.length, cap: (g.caps || [])[k] || "", gi })));
+const firstV = gi => V.findIndex(v => v.gi === gi);
+$("cards").innerHTML = G.map((g, i) => `
+  <article class="card" id="g${g.n}">
+    <button class="thumb" type="button" data-i="${firstV(i)}" aria-label="放大${gname(g.n)}討論單照片">
+      <img src="${esc(imgsOf(g)[0])}" alt="${gname(g.n)}討論單照片" loading="lazy">${imgsOf(g).length > 1 ? `<span class="count">共 ${imgsOf(g).length} 張</span>` : ""}<span class="zoom">點我放大</span>
+    </button>
+    <div class="card-body">
+      <h3>${DATA.peer ? "受評" : ""}${gname(g.n)}${g.sub ? `<small>${esc(g.sub)}</small>` : ""}${DATA.peer ? `<small>收到 ${g.count || imgsOf(g).length} 張回饋</small>` : ""}</h3>
+      ${Q.map((q, qi) => {
+        const a = (g.answers && g.answers[qi]) || [];
+        return `<div class="q c${qi % 4}" data-q="${qi}"><span class="q-label">題${QN[qi]}・${esc(q.label)}</span>${a.length ? `<ul>${a.map(item).join("")}</ul>` : `<span class="empty">（未作答）</span>`}</div>`;
+      }).join("")}
+      ${g.remark ? `<div class="remark">${esc(g.remark)}</div>` : ""}
+    </div>
+  </article>`).join("");
+
+/* filter */
+if (Q.length > 1) {
+  const f = $("filter");
+  f.innerHTML = `<button type="button" data-f="all" aria-pressed="true">全部題目</button>` + Q.map((q, i) => `<button type="button" data-f="${i}" aria-pressed="false">只看${esc(q.label)}</button>`).join("");
+  f.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    f.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll(".q[data-q]").forEach(el => { el.hidden = b.dataset.f !== "all" && el.dataset.q !== b.dataset.f; });
+  });
+}
+
+/* tabs */
+const tabs = [...document.querySelectorAll(".tab[data-sec]")];
+function show(sec) {
+  tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.sec === sec)));
+  $("summary").hidden = sec !== "summary";
+  $("groups").hidden = sec !== "groups";
+}
+tabs.forEach(t => t.addEventListener("click", () => { show(t.dataset.sec); try { history.replaceState(null, "", "#" + t.dataset.sec); } catch (e) {} }));
+$("summary").addEventListener("click", e => {
+  const gl = e.target.closest(".gl"); if (!gl) return;
+  show("groups");
+  const el = $("g" + gl.dataset.n); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+if (location.hash === "#groups") show("groups");
+
+/* projector text size */
+const bigBtn = $("bigToggle");
+bigBtn.addEventListener("click", () => {
+  const on = document.body.classList.toggle("big");
+  bigBtn.setAttribute("aria-pressed", String(on));
+  bigBtn.textContent = on ? "一般字級" : "投影大字";
+});
+
+/* photo viewer */
+const viewer = $("viewer"), vImg = $("vImg"), vStage = $("vStage");
+let cur = 0;
+function openV(i) {
+  cur = (i + V.length) % V.length;
+  const v = V[cur];
+  vImg.src = v.src; vImg.alt = gname(v.n) + "討論單照片";
+  $("vTitle").textContent = (DATA.peer ? "受評" : "") + gname(v.n) + (v.cap ? "・" + v.cap : "") + (v.total > 1 ? `（${v.k + 1} / ${v.total}）` : "");
+  vStage.classList.remove("zoomed"); $("vZoom").textContent = "放大";
+  viewer.hidden = false;
+}
+function toggleZoom() { const z = vStage.classList.toggle("zoomed"); $("vZoom").textContent = z ? "縮回" : "放大"; }
+$("cards").addEventListener("click", e => { const t = e.target.closest(".thumb"); if (t) openV(+t.dataset.i); });
+$("vPrev").onclick = () => openV(cur - 1);
+$("vNext").onclick = () => openV(cur + 1);
+$("vClose").onclick = () => { viewer.hidden = true; };
+$("vZoom").onclick = toggleZoom;
+vImg.addEventListener("click", toggleZoom);
+
+const qrView = $("qrView");
+$("qrOpen").onclick = () => { qrView.hidden = false; };
+$("qrSmall").onclick = () => { qrView.hidden = false; };
+$("qrClose").onclick = () => { qrView.hidden = true; };
+document.addEventListener("keydown", e => {
+  if (!viewer.hidden) {
+    if (e.key === "ArrowLeft") openV(cur - 1);
+    else if (e.key === "ArrowRight") openV(cur + 1);
+    else if (e.key === "Escape") viewer.hidden = true;
+  } else if (!qrView.hidden && e.key === "Escape") qrView.hidden = true;
+});
+</script>
+</body>
+</html>
